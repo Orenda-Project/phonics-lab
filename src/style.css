@@ -1,0 +1,47 @@
+:root {
+  --bg: #e8eef0; --surface: #f8fbfb; --ink: #0f212a; --muted: #43565f; --rule: #c3d0d5; --accent: #0b6b78; --accent-ink: #ffffff; --wave: #0b6b78;
+  --ok-bg: #d9f0e1; --ok: #0d5a33; --maybe-bg: #ffecb8; --maybe: #664500; --bad-bg: #f9d9d5; --bad: #8a1a13;
+  --font: "Atkinson Hyperlegible", "Noto Sans", "Segoe UI", system-ui, sans-serif; --ipa: "Charis SIL", "Gentium Plus", "Noto Serif", "DejaVu Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); }
+.top { background: var(--ink); color: #eaf3f5; padding: 20px 16px 16px; }
+.top-inner, main, .foot { max-width: 1040px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font: 700 1.75rem/1.15 var(--font); letter-spacing: -0.01em; }
+.lede { margin: 0 0 14px; max-width: 62ch; color: #c9dade; text-wrap: pretty; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.controls label { display: flex; align-items: center; gap: 8px; color: #c9dade; font-size: .9rem; }
+select { min-height: 44px; padding: 0 10px; border-radius: 8px; border: 1px solid #5b7882; background: #17323c; color: #fff; font: inherit; }
+.status { margin: 0; flex-basis: 100%; font-size: .9rem; color: #c9dade; }
+main { padding: 8px 12px 24px; }
+section h2 { position: sticky; top: 0; z-index: 2; margin: 0; padding: 14px 4px 8px; background: var(--bg); font: 700 1.05rem/1.2 var(--font); border-bottom: 2px solid var(--ink); }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 56px 1fr; grid-template-areas: "ipa who" "wave wave" "acts acts" "out out"; gap: 8px 12px; padding: 14px 4px; border-bottom: 1px solid var(--rule); align-items: center; }
+.ipa { grid-area: ipa; width: 56px; height: 56px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; font: 400 1.7rem/1 var(--ipa); }
+.who { grid-area: who; min-width: 0; } .who h3 { margin: 0; font-size: 1.05rem; text-transform: none; } .who p { margin: 0; color: var(--muted); }
+.wave { grid-area: wave; position: relative; height: 40px; background: var(--surface); border-radius: 8px; overflow: hidden; }
+.wave canvas { width: 100%; height: 100%; display: block; }
+.sweep { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: rgb(11 107 120 / .16); border-right: 2px solid var(--accent); pointer-events: none; }
+.acts { grid-area: acts; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font: 600 .95rem var(--font); cursor: pointer; }
+.btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.btn.play { background: var(--accent); color: var(--accent-ink); }
+.btn:hover:not(:disabled) { background: #d5e6e9; } .btn.play:hover:not(:disabled) { background: #095963; }
+.btn:disabled { opacity: .65; cursor: progress; }
+.btn.live { background: var(--bad); border-color: var(--bad); color: #fff; }
+:focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+.out { grid-area: out; font-size: .92rem; color: var(--muted); } .out:empty { display: none; }
+.out.err { color: var(--bad); font-weight: 600; }
+.verdict { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--ink); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; font-size: 1rem; }
+.chip svg { width: 22px; height: 22px; }
+.correct .chip { background: var(--ok-bg); color: var(--ok); } .not_sure .chip { background: var(--maybe-bg); color: var(--maybe); } .wrong .chip { background: var(--bad-bg); color: var(--bad); }
+.why { color: var(--muted); flex: 1 1 260px; }
+.empty { padding: 24px 4px; }
+.foot { padding: 8px 16px 32px; color: var(--muted); font-size: .88rem; }
+@media (min-width: 760px) {
+  main { padding: 8px 20px 40px; }
+  .row { grid-template-columns: 56px 190px 1fr auto; grid-template-areas: "ipa who wave acts" ". out out out"; padding: 12px 4px; }
+  .acts { grid-template-columns: repeat(3, auto); } .btn { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

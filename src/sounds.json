@@ -1,0 +1,641 @@
+[
+ {
+  "sid": "stop-p",
+  "ipa": "p",
+  "example": "pig",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   28,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "stop-b",
+  "ipa": "b",
+  "example": "bat",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   15,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "stop-t",
+  "ipa": "t",
+  "example": "tap",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   32,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "stop-d",
+  "ipa": "d",
+  "example": "dog",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   17,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "stop-ck",
+  "ipa": "k",
+  "example": "kit",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   23,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "stop-g",
+  "ipa": "ɡ",
+  "example": "gap",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   66,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "stop-j",
+  "ipa": "dʒ",
+  "example": "jam",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   17,
+   0,
+   108,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "digraph-ch",
+  "ipa": "tʃ",
+  "example": "chip",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   32,
+   0,
+   96,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-w",
+  "ipa": "w",
+  "example": "wet",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   35,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-y",
+  "ipa": "j",
+  "example": "yes",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   22,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "extra-qu",
+  "ipa": "kw",
+  "example": "queen",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   23,
+   0,
+   35,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "extra-x",
+  "ipa": "ks",
+  "example": "box",
+  "group": "Quick sounds",
+  "ids": [
+   1,
+   0,
+   23,
+   0,
+   31,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-f",
+  "ipa": "f",
+  "example": "fan",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   19,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-s",
+  "ipa": "s",
+  "example": "sun",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   31,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "digraph-sh",
+  "ipa": "ʃ",
+  "example": "ship",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   96,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "digraph-th-quiet",
+  "ipa": "θ",
+  "example": "thin",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   126,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-v",
+  "ipa": "v",
+  "example": "van",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   34,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-z",
+  "ipa": "z",
+  "example": "zip",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   38,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "digraph-th-voiced",
+  "ipa": "ð",
+  "example": "feather",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   41,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "digraph-zh",
+  "ipa": "ʒ",
+  "example": "treasure",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   108,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-h",
+  "ipa": "h",
+  "example": "hat",
+  "group": "Hissing and buzzing",
+  "ids": [
+   1,
+   0,
+   20,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-m",
+  "ipa": "m",
+  "example": "map",
+  "group": "Humming and gliding",
+  "ids": [
+   1,
+   0,
+   25,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-n",
+  "ipa": "n",
+  "example": "net",
+  "group": "Humming and gliding",
+  "ids": [
+   1,
+   0,
+   26,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "digraph-ng",
+  "ipa": "ŋ",
+  "example": "ring",
+  "group": "Humming and gliding",
+  "ids": [
+   1,
+   0,
+   44,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-l",
+  "ipa": "l",
+  "example": "leg",
+  "group": "Humming and gliding",
+  "ids": [
+   1,
+   0,
+   24,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "cons-r",
+  "ipa": "ɹ",
+  "example": "red",
+  "group": "Humming and gliding",
+  "ids": [
+   1,
+   0,
+   88,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "short-a",
+  "ipa": "æ",
+  "example": "cat",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   39,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "short-e",
+  "ipa": "e",
+  "example": "bed",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   61,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "short-i",
+  "ipa": "ɪ",
+  "example": "pin",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   74,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "short-o",
+  "ipa": "ɒ",
+  "example": "hot",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   52,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "short-u",
+  "ipa": "ʌ",
+  "example": "cup",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   102,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "short-oo",
+  "ipa": "ʊ",
+  "example": "book",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   100,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "long-a",
+  "ipa": "eɪ",
+  "example": "rain",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   164,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "long-e",
+  "ipa": "iː",
+  "example": "seed",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   21,
+   0,
+   122,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "long-i",
+  "ipa": "aɪ",
+  "example": "kite",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   161,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "long-o",
+  "ipa": "əʊ",
+  "example": "boat",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   59,
+   0,
+   100,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "long-oo",
+  "ipa": "uː",
+  "example": "moon",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   33,
+   0,
+   122,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "aw-au",
+  "ipa": "ɔː",
+  "example": "saw",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   54,
+   0,
+   122,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "oi-oy",
+  "ipa": "ɔɪ",
+  "example": "coin",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   163,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "ow-ou",
+  "ipa": "aʊ",
+  "example": "cow",
+  "group": "Long vowels and glides",
+  "ids": [
+   1,
+   0,
+   162,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "r-ar",
+  "ipa": "ɑː",
+  "example": "car",
+  "group": "R-colored vowels",
+  "ids": [
+   1,
+   0,
+   51,
+   0,
+   122,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "r-or",
+  "ipa": "ɔː",
+  "example": "fork",
+  "group": "R-colored vowels",
+  "ids": [
+   1,
+   0,
+   54,
+   0,
+   122,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "r-er",
+  "ipa": "ɜː",
+  "example": "bird",
+  "group": "R-colored vowels",
+  "ids": [
+   1,
+   0,
+   62,
+   0,
+   122,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "r-ear",
+  "ipa": "ɪə",
+  "example": "ear",
+  "group": "R-colored vowels",
+  "ids": [
+   1,
+   0,
+   74,
+   0,
+   59,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "r-air",
+  "ipa": "eə",
+  "example": "hair",
+  "group": "R-colored vowels",
+  "ids": [
+   1,
+   0,
+   18,
+   0,
+   59,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "schwa",
+  "ipa": "ə",
+  "example": "sofa",
+  "group": "Short vowels",
+  "ids": [
+   1,
+   0,
+   59,
+   0,
+   2
+  ]
+ },
+ {
+  "sid": "r-ure",
+  "ipa": "ʊə",
+  "example": "cure",
+  "group": "R-colored vowels",
+  "ids": [
+   1,
+   0,
+   100,
+   0,
+   59,
+   0,
+   2
+  ]
+ }
+]

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tmp/
+public/models/
+public/ort/
+test/fixtures/
+test/out/
+*.wav
+*.onnx
+*.pyc
