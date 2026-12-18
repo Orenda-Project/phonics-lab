@@ -3,7 +3,7 @@
 A static web app that runs the two internal phonics models in the browser with onnxruntime-web (wasm, no server, no network after load):
 
 - **Speaker**: Piper-medium VITS, fixed-noise export. Play the stored take for each of the 47 sounds, or Generate it live from the stored seed and settings.
-- **Listener**: tiny v7 ONNX. Say a sound into the microphone and get correct / not sure / wrong, using the shipped per-sound thresholds.
+- **Listener**: X1 3 MB (T1c 57/9, i.e. 57% of correct clips accepted, 9% of wrong clips let through), a tiny v7-architecture ONNX, with 1 MB and 5 MB siblings (5 MB is T1c 50/6). Its thresholds come from X1's own calibration, built like F's (`make_export7.py`; F was 49/7). Say a sound into the microphone and get correct / not sure / wrong, using the shipped per-sound thresholds.
 
 The models are INTERNAL (research-tier training data). This repo is private and holds no model files or audio. Do not deploy it anywhere public.
 
@@ -15,7 +15,7 @@ npm install
 npm run serve                    # build + preview at http://127.0.0.1:5174  (localhost allows the microphone)
 ```
 
-Swap a model: set `SPEAKER_ONNX`, `SPEAKER_CFG`, `TAKES_DIR`, `VOICE`, `LISTENER_DIR` or `LISTENER_PREFIX` and re-run `fetch-models.sh`. The app reads `public/models/manifest.json`. A new listener only needs the same input (`logmel` [1,1,64,98] + `sid`), the same two outputs, and its own `thresholds.json` and `sids.json`; if its feature code changes, update `src/features.ts`.
+Current listener files are staged in gitignored `.tmp/x1-export/` (X1 onnx from `hf_upload/2026-12-18/listener/X1`, thresholds built from `round2/listener_v7/preds/calib_X1_*.json`); run `LISTENER_DIR=$PWD/.tmp/x1-export ./scripts/fetch-models.sh` with the speaker paths below. Swap a model: set `SPEAKER_ONNX`, `SPEAKER_CFG`, `TAKES_DIR`, `VOICE`, `LISTENER_DIR` or `LISTENER_PREFIX` and re-run `fetch-models.sh`. The app reads `public/models/manifest.json`. A new listener only needs the same input (`logmel` [1,1,64,98] + `sid`), the same two outputs, and its own `thresholds.json` and `sids.json`; if its feature code changes, update `src/features.ts`.
 
 ## Compare tab
 
@@ -33,7 +33,7 @@ python3 test/e2e_compare.py      # Playwright: tab loads, every clip answers 200
 ## Parity checks
 
 ```bash
-python3 test/make_fixtures.py     # Python reference for the listener (needs the phonics-model repo)
+LISTENER_EXPORT=<dir with the listener onnx, thresholds.json, sids.json, scorer.py, listener_v4_features.py> python3 test/make_fixtures.py   # Python reference for the listener (needs the phonics-model repo)
 npm run build && python3 test/e2e.py   # Playwright: all 47 generates vs stored takes, listener parity, fake-mic run, screenshots in test/out/
 ```
 

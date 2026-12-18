@@ -1,9 +1,9 @@
 """Builds listener parity fixtures: 16 kHz clips (from the stored takes + degraded copies) and the Python reference output of the v7 tiny scorer.
-usage: python3 test/make_fixtures.py [PHONICS_MODEL_REPO]  (outputs go to test/fixtures/, gitignored: they contain model audio)"""
+usage: [LISTENER_EXPORT=dir-with-onnx-thresholds-scorer] python3 test/make_fixtures.py [PHONICS_MODEL_REPO]  (outputs go to test/fixtures/, gitignored: they contain model audio)"""
 import sys, os, json, numpy as np, soundfile as sf
 from scipy.signal import resample_poly, butter, lfilter
 PM = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Documents/free_work/phonics-model")
-EX = f"{PM}/round2/listener_v7/export"; sys.path.insert(0, EX); sys.dont_write_bytecode = True
+EX = os.environ.get("LISTENER_EXPORT") or f"{PM}/round2/listener_v7/export"; sys.path.insert(0, EX); sys.dont_write_bytecode = True
 from scorer import TinyListener; import listener_v4_features as F
 here = os.path.dirname(os.path.abspath(__file__)); out = f"{here}/fixtures"; os.makedirs(out, exist_ok=True)
 takes = f"{PM}/hf_upload/speaker_r10/best_takes_p228"
