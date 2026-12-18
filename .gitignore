@@ -8,3 +8,4 @@ test/out/
 *.wav
 *.onnx
 *.pyc
+dist-share/

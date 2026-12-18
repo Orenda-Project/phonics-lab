@@ -28,7 +28,7 @@ const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6"
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const load = (): Record<string, Review> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
 let state = load();
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage may be blocked in a sandboxed frame */ } };
 const done = (r?: Review) => !!r && !!(r.model || r.best || (r.comment || '').trim());
 
 let current: HTMLAudioElement | null = null, currentBtn: HTMLButtonElement | null = null;
@@ -49,7 +49,7 @@ function rumiHtml(list: RumiClip[]): string {
   const [first, ...rest] = list;
   return one(first) + (rest.length ? `<details class="more"><summary>${rest.length} more Rumi clip${rest.length > 1 ? 's' : ''}</summary>${rest.map(one).join('')}</details>` : '');
 }
-const dataHtml = (list: DataClip[]) => !list.length ? '<p class="none">none</p>' : list.map((c, i) => `<div class="rc"><p class="tags"><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>${c.tier === 1 ? '<span class="tag ok">no added vowel heard</span>' : c.tier === 2 ? '<span class="tag">expected phone not heard</span>' : '<span class="tag warn">vowel heard</span>'}</p>
+const dataHtml = (list: DataClip[]) => !list.length ? `<p class="none">${__SHARE__ ? 'none in this build' : 'none'}</p>` : list.map((c, i) => `<div class="rc"><p class="tags"><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>${c.tier === 1 ? '<span class="tag ok">no added vowel heard</span>' : c.tier === 2 ? '<span class="tag">expected phone not heard</span>' : '<span class="tag warn">vowel heard</span>'}</p>
   ${player(`${base}models/compare/${c.file}`, `dataset clip ${i + 1}`, c, [esc(c.licence), `${c.dur.toFixed(2)} s`])}</div>`).join('');
 
 function chips(sid: string, field: 'model' | 'best', opts: string[], label: string): string {
@@ -91,7 +91,7 @@ export async function mountCompare(root: HTMLElement) {
     <p>For each sound: the Rumi library clip first, then our model, then the best real recording from our own data. Mark how the model did and which source you would use. Nothing is sent anywhere; your marks stay in this browser.</p>
     <p class="small">Rumi library v0.1.0: ${nHuman} sounds have a human clip, none is approved. Our model: ${esc(m.speaker)}. Dataset clips were picked by two machine checks (the v6 listener score and a phone recogniser that listens for an added vowel), not by ear.</p>
     <div class="cmp-bar" role="group" aria-label="Review actions"><span id="cmp-count" class="cmp-count" role="status"></span>
-      <button class="btn play" id="cmp-copy" type="button"><span>Copy review as text</span></button><button class="btn" id="cmp-txt" type="button"><span>Download text</span></button><button class="btn" id="cmp-json" type="button"><span>Download JSON</span></button></div>
+      <button class="btn play" id="cmp-copy" type="button"><span>Copy review as text</span></button>${__SHARE__ ? '' : '<button class="btn" id="cmp-txt" type="button"><span>Download text</span></button><button class="btn" id="cmp-json" type="button"><span>Download JSON</span></button>'}</div>
     <p id="cmp-msg" class="small" role="status"></p></section><div id="cmp-list"></div>
     <section class="cmp-credit"><h2 class="plain">Credits and licences</h2><p class="small">Rumi phonics audio library clips are from the Feed the Monster language packs (Curious Learning, BSD 2-Clause) and a CC0 synthetic set. The library is not approved for release; these clips are for listening only.</p>
     <details id="cmp-attr"><summary>Rumi library ATTRIBUTION</summary><pre id="cmp-attr-text">Loading</pre></details>
@@ -133,9 +133,13 @@ export async function mountCompare(root: HTMLElement) {
     list.append(sec);
   }
   refresh();
-  $('#cmp-copy').onclick = async () => flash((await copy(reviewText(m))) ? 'Review copied as text.' : 'Copy was blocked. Use Download text instead.');
-  $('#cmp-txt').onclick = () => { download('phonics-compare-review.txt', reviewText(m), 'text/plain'); flash('Text file downloaded.'); };
-  $('#cmp-json').onclick = () => { download('phonics-compare-review.json', JSON.stringify(reviewJson(m), null, 1), 'application/json'); flash('JSON file downloaded.'); };
+  $('#cmp-copy').onclick = async () => {
+    const text = reviewText(m), ok = await copy(text); flash(ok ? 'Review copied as text.' : 'Copy was blocked here. The review is below: select it and copy it by hand.');
+    msg.querySelector('textarea')?.remove();
+    if (!ok) { const ta = document.createElement('textarea'); ta.readOnly = true; ta.rows = 8; ta.value = text; ta.setAttribute('aria-label', 'Review text'); ta.style.cssText = 'display:block;width:100%;margin-top:8px'; msg.append(ta); ta.select(); }
+  };
+  if (!__SHARE__) $('#cmp-txt').onclick = () => { download('phonics-compare-review.txt', reviewText(m), 'text/plain'); flash('Text file downloaded.'); };
+  if (!__SHARE__) $('#cmp-json').onclick = () => { download('phonics-compare-review.json', JSON.stringify(reviewJson(m), null, 1), 'application/json'); flash('JSON file downloaded.'); };
   root.querySelector('#cmp-attr')!.addEventListener('toggle', async (ev) => {
     const pre = root.querySelector('#cmp-attr-text')!; if ((ev.target as HTMLDetailsElement).open && pre.textContent === 'Loading') pre.textContent = await (await fetch(`${base}models/compare/ATTRIBUTION.md`)).text().catch(() => 'Could not load ATTRIBUTION.md');
   });

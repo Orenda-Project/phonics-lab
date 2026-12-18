@@ -28,6 +28,7 @@ function drawWave(c: HTMLCanvasElement, x: Float32Array, color: string) {
   for (let i = 0; i < bars; i++) { let m = 0; for (let j = Math.floor(i * per); j < Math.floor((i + 1) * per); j++) m = Math.max(m, Math.abs(x[j])); const bh = Math.max(2, m * h * 0.95); g.fillRect(i * 3, (h - bh) / 2, 2, bh); }
 }
 
+if (__SHARE__) { const l = document.querySelector('.lede'); if (l) l.textContent = 'Hear the 47 sounds, then say one and see what the listener thinks. The listener runs in this browser; no audio leaves it.'; document.title = 'Phonics lab: review build (internal)'; }
 async function main() {
   let man: Manifest, best: Record<string, Take>;
   try { man = await getManifest(); best = await (await fetch(`${base}models/${man.speaker.best}`)).json(); }
@@ -39,7 +40,7 @@ async function main() {
   size.innerHTML = listener.sizes.map((s) => `<option value="${s}" ${s === listener.size ? 'selected' : ''}>${s.replace('mb', ' MB')}</option>`).join('');
   size.onchange = () => { void listener.setSize(size.value); };
   target.onchange = () => { listener.target = target.value; };
-  setStatus('Ready. The models load the first time you use them.');
+  setStatus(__SHARE__ ? 'Ready. Live generation runs in the full internal app. Here the Sounds tab plays the stored take.' : 'Ready. The models load the first time you use them.');
 
   const app = $('#app'); const groups = [...new Set(defs.map((d) => d.group))];
   const takeCache = new Map<string, Float32Array>();
@@ -55,7 +56,7 @@ async function main() {
         <div class="wave"><canvas aria-hidden="true"></canvas><i class="sweep"></i></div>
         <div class="acts">
           <button class="btn play" data-act="play">${ICON.play}<span>Play</span></button>
-          <button class="btn" data-act="gen">${ICON.gen}<span>Generate</span></button>
+          ${__SHARE__ ? '' : `<button class="btn" data-act="gen">${ICON.gen}<span>Generate</span></button>`}
           <button class="btn mic" data-act="say">${ICON.mic}<span>Say it</span></button>
         </div>
         <div class="out" role="status"></div>`;
@@ -71,7 +72,7 @@ async function main() {
       void takeOf(d.sid).then((x) => show(x, 22050, getComputedStyle(li).getPropertyValue('--wave') || '#0b6b78')).catch(() => {});
 
       btn('play').onclick = async () => { const x = genWave ?? (await takeOf(d.sid)); await play(x, genWave ? speaker.rate : 22050); };
-      btn('gen').onclick = async () => {
+      if (!__SHARE__) btn('gen').onclick = async () => {
         const b = btn('gen'); busy(b, true, 'Generating'); out.className = 'out'; out.textContent = 'Running the speaker model in this browser';
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
         try {
@@ -90,7 +91,9 @@ async function main() {
         const b = btn('say');
         if (rec) { rec.stop(); return; }
         stopPlayback(); out.className = 'out'; out.textContent = '';
-        try { rec = await record(2500); } catch (e) { out.className = 'out err'; out.textContent = 'The microphone is blocked. Allow it for this site, then try again.'; return; }
+        try { rec = await record(2500); } catch (e) {
+          if (__SHARE__) { out.className = 'out'; out.innerHTML = '<label class="filepick">The microphone is not available in this page. Choose a short recording of the sound instead: <input type="file" accept="audio/*" class="file"></label>'; $<HTMLInputElement>('.file', out).onchange = async (ev) => { const f = (ev.target as HTMLInputElement).files?.[0]; if (!f) return; out.textContent = 'Checking the recording'; try { const v = await listener.judge(await decodeTo(f, 16000), d.sid); renderVerdict(out, v, d); (li as any).__verdict = v; } catch (er) { out.className = 'out err'; out.textContent = `The listener could not run: ${(er as Error).message}`; } }; return; }
+          out.className = 'out err'; out.textContent = 'The microphone is blocked. Allow it for this site, then try again.'; return; }
         b.classList.add('live'); $('span', b).textContent = 'Stop'; b.innerHTML = `${ICON.stop}<span>Stop</span>`; out.textContent = 'Listening. Say the sound once, then tap Stop.';
         const blob = await rec.blob; rec = null; b.classList.remove('live'); b.innerHTML = `${ICON.mic}<span>Say it</span>`; busy(b, true);
         out.textContent = 'Checking what you said';

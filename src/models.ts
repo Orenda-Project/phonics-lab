@@ -17,7 +17,12 @@ export interface SoundDef { sid: string; ipa: string; example: string; group: st
 export const getManifest = async (): Promise<Manifest> => {
   const r = await fetch(`${base}models/manifest.json`); if (!r.ok) throw new Error('Models are missing. Run scripts/fetch-models.sh first.'); return r.json();
 };
-const loadSession = async (url: string) => { const r = await fetch(url); if (!r.ok) throw new Error(`Could not load ${url}`); return ort.InferenceSession.create(new Uint8Array(await r.arrayBuffer()), { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); };
+// The share build ships each model as <name>.onnx.json = {"b64": "..."} because the artifact host serves no .onnx files.
+const modelBytes = async (r: Response, url: string) => {
+  if (!url.endsWith('.json')) return new Uint8Array(await r.arrayBuffer());
+  const s = atob((await r.json()).b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u;
+};
+const loadSession = async (url: string) => { const r = await fetch(url); if (!r.ok) throw new Error(`Could not load ${url}`); return ort.InferenceSession.create(await modelBytes(r, url), { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); };
 
 export class Speaker {
   private sess?: ort.InferenceSession; constructor(private m: Manifest, public best: Record<string, Take>) {}

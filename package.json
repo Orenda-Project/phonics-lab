@@ -5,6 +5,7 @@
     "setup": "node scripts/setup-ort.mjs",
     "dev": "vite",
     "build": "node scripts/setup-ort.mjs && tsc && vite build",
+    "build:share": "node scripts/build-share.mjs",
     "preview": "vite preview",
     "serve": "npm run build && vite preview"
   },
