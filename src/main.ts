@@ -109,3 +109,16 @@ function renderVerdict(out: HTMLElement, v: Verdict, d: SoundDef) {
   out.innerHTML = `<span class="chip">${ICON[v.verdict]}<b>${LABEL[v.verdict]}</b></span><span class="why">Score ${v.pCorrect.toFixed(2)}; it needs ${v.thresholdCorrect.toFixed(2)} for correct and falls under ${v.thresholdWrong.toFixed(2)} for wrong. Closest to: ${heard}. Heard as ${v.condition === 'phone' ? 'a phone-quality' : 'a clean'} recording.</span>`;
 }
 void main();
+
+// Tabs: Sounds (above) and Compare (src/compare.ts, loaded the first time it opens). #compare in the address opens it directly.
+const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')], panels: Record<string, HTMLElement> = { sounds: $('#app'), compare: $('#compare') };
+let compareMounted = false;
+function openTab(name: 'sounds' | 'compare', focus = false) {
+  for (const t of tabs) { const on = t.id === `tab-${name}`; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); }
+  panels.sounds.hidden = name !== 'sounds'; panels.compare.hidden = name !== 'compare';
+  document.querySelector<HTMLElement>('.controls')!.hidden = name === 'compare';
+  if (history.replaceState) history.replaceState(null, '', name === 'compare' ? '#compare' : location.pathname + location.search);
+  if (name === 'compare' && !compareMounted) { compareMounted = true; void import('./compare').then((m) => m.mountCompare(panels.compare)); }
+}
+tabs.forEach((t) => { t.onclick = () => openTab(t.id === 'tab-compare' ? 'compare' : 'sounds'); t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') openTab(t.id === 'tab-compare' ? 'sounds' : 'compare', true); }; });
+if (location.hash === '#compare') openTab('compare');

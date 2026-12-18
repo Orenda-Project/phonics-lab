@@ -12,6 +12,10 @@
   <div class="top-inner">
     <h1>Phonics lab</h1>
     <p class="lede">Hear the 47 sounds, make them again, then say one and see what the listener thinks. Both models run in this browser; no audio leaves it.</p>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-sounds" aria-selected="true" aria-controls="app" class="tab" type="button">Sounds</button>
+      <button role="tab" id="tab-compare" aria-selected="false" aria-controls="compare" class="tab" type="button" tabindex="-1">Compare</button>
+    </div>
     <div class="controls" role="group" aria-label="Model settings">
       <label>Listener size <select id="size"></select></label>
       <label>Strictness <select id="target"><option value="0.1">Normal</option><option value="0.05">Strict</option></select></label>
@@ -19,7 +23,8 @@
     </div>
   </div>
 </header>
-<main id="app" aria-live="polite"></main>
+<main id="app" role="tabpanel" aria-labelledby="tab-sounds" aria-live="polite"></main>
+<main id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden></main>
 <footer class="foot"><p>Internal research models. The listener's verdict is a machine score that has not been checked on real children, so never use it to tell a child they are wrong.</p></footer>
 <script type="module" src="/src/main.ts"></script>
 </body>

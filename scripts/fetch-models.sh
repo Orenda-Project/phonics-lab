@@ -12,7 +12,9 @@ VOICE="${VOICE:-vctk_p228}"
 LISTENER_DIR="${LISTENER_DIR:-$PM/round2/listener_v7/export}"
 LISTENER_PREFIX="${LISTENER_PREFIX:-listener_v7_tiny}"
 D=public/models
-rm -rf "$D"; mkdir -p "$D/speaker/takes" "$D/listener"
+# keep public/models/compare/ (built by scripts/fetch-compare.sh); replace the rest
+mkdir -p "$D"; find "$D" -mindepth 1 -maxdepth 1 ! -name compare -exec rm -rf {} +
+mkdir -p "$D/speaker/takes" "$D/listener"
 cp "$SPEAKER_ONNX" "$D/speaker/speaker.onnx"
 cp "$TAKES_DIR/best.json" "$D/speaker/best.json"
 cp "$TAKES_DIR"/*.wav "$D/speaker/takes/"
