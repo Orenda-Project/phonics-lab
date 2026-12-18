@@ -1,11 +1,32 @@
-# Phonics lab (internal)
+# Phonics lab
 
-A static web app that runs the two internal phonics models in the browser with onnxruntime-web (wasm, no server, no network after load):
+> **Research preview. Not for commercial use.** The speaker and listener models (weights at https://huggingface.co/oyekamal/phonics-models) were trained partly on non-commercial or unclear-licence data. Nobody has approved their sound by ear, and their scores are machine scores. Do not use them in a commercial product.
+>
+> **Try it:** https://orenda-project.github.io/tinkering-rnd/phonics-lab/
+>
+> **Licence of each part**
+>
+> | Part | Licence or status |
+> |---|---|
+> | Code, manifests in this repo | No licence file yet: all rights reserved until one is added. Read and cite the method; ask before reusing the code. |
+> | Piper / VITS training code and the alba base checkpoint | Piper training code GPL-3.0; base checkpoint MIT (rhasspy/piper-checkpoints); its data is CC BY 4.0 (Alba corpus, Hi-Fi TTS) |
+> | CSTR VCTK, LibriTTS-R, Hi-Fi TTS | CC BY 4.0 (attribution required) |
+> | Common Phone, Common Voice Urdu, NNCES children | CC0 |
+> | L2-ARCTIC | CC BY-NC (non-commercial) |
+> | Hindi-speaker letter names | CC BY-NC-SA (non-commercial) |
+> | Kaggle phoneme sound collection | GPL-3.0, origin unknown |
+> | Early-literacy screening set | Licence doubtful |
+> | ReadingCraft audio, teacher clips, YouTube harvest clips | Rights reserved or standard YouTube licence: used for private research training and comparison only. No such audio is in this repo or on the public site. |
+> | Model weights (`oyekamal/phonics-models`) and the copies on the public site | Research preview. Because they saw the NC, GPL and rights-reserved sets above, treat them as non-commercial. A shippable model must be retrained on clean-tier data only. |
+>
+> The public build (`npm run build:public`) holds no ReadingCraft, YouTube, child or Rumi-library audio; its Compare tab uses only open-licence VCTK clips.
+
+A static web app that runs the two phonics models in the browser with onnxruntime-web (wasm, no server, no network after load):
 
 - **Speaker**: Piper-medium VITS, fixed-noise export. Play the stored take for each of the 47 sounds, or Generate it live from the stored seed and settings.
-- **Listener**: X1 3 MB (T1c 57/9, i.e. 57% of correct clips accepted, 9% of wrong clips let through), a tiny v7-architecture ONNX, with 1 MB and 5 MB siblings (5 MB is T1c 50/6). Its thresholds come from X1's own calibration, built like F's (`make_export7.py`; F was 49/7). Say a sound into the microphone and get correct / not sure / wrong, using the shipped per-sound thresholds.
+- **Listener**: X1 3 MB (T1c 57/9, i.e. 57% of correct clips accepted, 9% of wrong clips let through), a tiny v7-architecture ONNX, with 1 MB and 5 MB siblings in the full build (the public build ships the 3 MB one). Say a sound into the microphone and get correct / not sure / wrong, using the shipped per-sound thresholds.
 
-The models are INTERNAL (research-tier training data). This repo is private and holds no model files or audio. Do not deploy it anywhere public.
+This repo holds no model files or audio. Models are copied in by `scripts/fetch-models.sh` (gitignored).
 
 ## Run locally
 

@@ -31,6 +31,7 @@ function drawWave(c: HTMLCanvasElement, x: Float32Array, color: string) {
 // Listener X1, accept / wrong-accept % on the T1c clean test set (round2/listener_v9/BEST_LISTENER.txt, 2026-12-18)
 const T1C: Record<string, string> = { '3mb': '57/9', '5mb': '50/6' };
 if (__SHARE__) { const l = document.querySelector('.lede'); if (l) l.textContent = 'Hear the 47 sounds, then say one and see what the listener thinks. The listener runs in this browser; no audio leaves it.'; document.title = 'Phonics lab: review build (internal)'; }
+if (__PUBLIC__) document.title = 'Phonics lab (research preview)';
 async function main() {
   let man: Manifest, best: Record<string, Take>;
   try { man = await getManifest(); best = await (await fetch(`${base}models/${man.speaker.best}`)).json(); }

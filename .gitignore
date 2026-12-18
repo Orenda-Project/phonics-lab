@@ -9,3 +9,6 @@ test/out/
 *.onnx
 *.pyc
 dist-share/
+dist-public/
+test/out-public/
+test/out-share/

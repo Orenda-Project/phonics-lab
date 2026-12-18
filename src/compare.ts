@@ -43,13 +43,13 @@ function player(url: string, label: string, notes: Note | null, extra: string[])
 }
 
 function rumiHtml(list: RumiClip[]): string {
-  if (!list.length) return '<p class="none">none</p>';
+  if (!list.length) return `<p class="none">${__PUBLIC__ ? 'not included in the public build (licence not confirmed)' : 'none'}</p>`;
   const one = (c: RumiClip) => `<div class="rc"><p class="tags"><span class="tag">${esc(c.accent)}</span><span class="tag ${c.synthetic ? 'syn' : 'warn'}">${c.synthetic ? 'synthetic' : 'not yet approved'}</span></p>
     ${player(`${base}models/compare/${c.file}`, `Rumi clip ${c.label} ${c.accent}`, c, [esc(STATUS[c.status] || c.status), `${esc(c.licence)}. ${esc(c.credit.replace(/https?:\S+/g, '').replace(/^Audio: /, 'Audio: ').replace(/,\s*$/, ''))}`])}</div>`;
   const [first, ...rest] = list;
   return one(first) + (rest.length ? `<details class="more"><summary>${rest.length} more Rumi clip${rest.length > 1 ? 's' : ''}</summary>${rest.map(one).join('')}</details>` : '');
 }
-const dataHtml = (list: DataClip[]) => !list.length ? `<p class="none">${__SHARE__ ? 'none in this build' : 'none'}</p>` : list.map((c, i) => `<div class="rc"><p class="tags"><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>${c.tier === 1 ? '<span class="tag ok">no added vowel heard</span>' : c.tier === 2 ? '<span class="tag">expected phone not heard</span>' : '<span class="tag warn">vowel heard</span>'}</p>
+const dataHtml = (list: DataClip[]) => !list.length ? `<p class="none">${__SHARE__ || __PUBLIC__ ? 'none in this build' : 'none'}</p>` : list.map((c, i) => `<div class="rc"><p class="tags"><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>${c.tier === 1 ? '<span class="tag ok">no added vowel heard</span>' : c.tier === 2 ? '<span class="tag">expected phone not heard</span>' : '<span class="tag warn">vowel heard</span>'}</p>
   ${player(`${base}models/compare/${c.file}`, `dataset clip ${i + 1}`, c, [esc(c.licence), `${c.dur.toFixed(2)} s`])}</div>`).join('');
 
 function chips(sid: string, field: 'model' | 'best', opts: string[], label: string): string {
@@ -88,13 +88,13 @@ export async function mountCompare(root: HTMLElement) {
   const byS = new Map(m.sounds.map((e) => [e.sid, e]));
   const nHuman = m.sounds.filter((e) => e.rumi.some((c) => !c.synthetic)).length;
   root.innerHTML = `<section class="cmp-intro"><h2 class="plain">Compare and review</h2>
-    <p>For each sound: the Rumi library clip first, then our model, then the best real recording from our own data. Mark how the model did and which source you would use. Nothing is sent anywhere; your marks stay in this browser.</p>
-    <p class="small">Rumi library v0.1.0: ${nHuman} sounds have a human clip, none is approved. Our model: ${esc(m.speaker)}. Dataset clips were picked by two machine checks (the v6 listener score and a phone recogniser that listens for an added vowel), not by ear.</p>
+    <p>${__PUBLIC__ ? 'For each sound: our model, then the best real recording from open-licence data (where we have one).' : 'For each sound: the Rumi library clip first, then our model, then the best real recording from our own data.'} Mark how the model did and which source you would use. Nothing is sent anywhere; your marks stay in this browser.</p>
+    <p class="small">${__PUBLIC__ ? '' : `Rumi library v0.1.0: ${nHuman} sounds have a human clip, none is approved. `}Our model: ${esc(m.speaker)}. Dataset clips were picked by two machine checks (the v6 listener score and a phone recogniser that listens for an added vowel), not by ear.</p>
     <div class="cmp-bar" role="group" aria-label="Review actions"><span id="cmp-count" class="cmp-count" role="status"></span>
       <button class="btn play" id="cmp-copy" type="button"><span>Copy review as text</span></button>${__SHARE__ ? '' : '<button class="btn" id="cmp-txt" type="button"><span>Download text</span></button><button class="btn" id="cmp-json" type="button"><span>Download JSON</span></button>'}</div>
     <p id="cmp-msg" class="small" role="status"></p></section><div id="cmp-list"></div>
-    <section class="cmp-credit"><h2 class="plain">Credits and licences</h2><p class="small">Rumi phonics audio library clips are from the Feed the Monster language packs (Curious Learning, BSD 2-Clause) and a CC0 synthetic set. The library is not approved for release; these clips are for listening only.</p>
-    <details id="cmp-attr"><summary>Rumi library ATTRIBUTION</summary><pre id="cmp-attr-text">Loading</pre></details>
+    <section class="cmp-credit"><h2 class="plain">Credits and licences</h2><p class="small">${__PUBLIC__ ? 'Dataset clips are cut from the VCTK corpus (CC BY 4.0, University of Edinburgh). Our model takes are research-preview output, not for commercial use.' : 'Rumi phonics audio library clips are from the Feed the Monster language packs (Curious Learning, BSD 2-Clause) and a CC0 synthetic set. The library is not approved for release; these clips are for listening only.'}</p>
+    <details id="cmp-attr"><summary>${__PUBLIC__ ? 'Dataset ATTRIBUTION' : 'Rumi library ATTRIBUTION'}</summary><pre id="cmp-attr-text">Loading</pre></details>
     <p class="small"><a href="${base}models/compare/ATTRIBUTION.md" target="_blank" rel="noopener">Open ATTRIBUTION.md</a></p></section>`;
   const list = $('#cmp-list'), msg = $('#cmp-msg'), count = $('#cmp-count');
   function $(s: string) { return root.querySelector(s) as HTMLElement; }
