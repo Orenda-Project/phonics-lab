@@ -28,6 +28,14 @@ A static web app that runs the two phonics models in the browser with onnxruntim
 
 This repo holds no model files or audio. Models are copied in by `scripts/fetch-models.sh` (gitignored).
 
+## Related
+
+- All links and scores: [Open phonics models](https://orenda-project.github.io/tinkering-rnd/phonics-models/)
+- Models: [huggingface.co/oyekamal/phonics-models](https://huggingface.co/oyekamal/phonics-models)
+- Training code: [phonics-model](https://github.com/Orenda-Project/phonics-model)
+- Earlier tool that compared 13 TTS models: [phonics-studio](https://github.com/Orenda-Project/phonics-studio)
+- Write-ups: [13 TTS models](https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/) · [our own tiny models](https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/)
+
 ## Run locally
 
 ```bash
