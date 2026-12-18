@@ -25,7 +25,7 @@ try:
     res["coverage"] = {k: len(v) for k, v in cov.items()}; allsid = pg.evaluate("[...document.querySelectorAll('.crow')].map(l=>l.dataset.sid)")
     res["none"] = {k: [s for s in allsid if s not in v] for k, v in cov.items()}
     # an actual play
-    pg.locator(".crow[data-sid=cons-m] .src[data-kind=model] .play").click(); time.sleep(0.4); check("play_toggles", "Stop" in pg.inner_text(".crow[data-sid=cons-m] .src[data-kind=model] .play")); pg.locator(".crow[data-sid=cons-m] .src[data-kind=model] .play").click()
+    pg.locator(".crow[data-sid=cons-m] .src[data-kind=model] .play").click(); time.sleep(0.1); check("play_toggles", "Stop" in pg.inner_text(".crow[data-sid=cons-m] .src[data-kind=model] .play")); pg.locator(".crow[data-sid=cons-m] .src[data-kind=model] .play").click()
     # marks + comment, persistence
     li = pg.locator(".crow[data-sid=cons-m]"); li.scroll_into_view_if_needed(); li.locator("[data-f=model][data-v='Model not sure']").click(); li.locator("[data-f=best][data-v=Dataset]").click(); li.locator("textarea").fill("a little long, ends in n")
     pg.locator(".crow[data-sid=stop-p] [data-f=model][data-v='Model wrong']").click()

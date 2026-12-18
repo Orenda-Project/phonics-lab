@@ -11,6 +11,6 @@ for sid in sounds:
     mn = pk["notes"]["model"].get(sid); mf = f"models/{man['speaker']['takes']}{sid}.wav"
     out.append({"sid": sid, "rumi": r, "model": {"file": mf, **mn} if mn and os.path.exists(f"{root}/{man['speaker']['takes']}{sid}.wav") else None,
                 "dataset": [{"file": f"picked/{p['file']}", "kind": p["kind"], "licence": p["licence"], "tier": p["tier"], "dur": p["dur"], "v6": p["v6"], "phones": p["phones"]} for p in pk["picks"].get(sid, [])]})
-json.dump({"speaker": os.environ.get("SPEAKER_LABEL", "Y9_250, best clean takes"), "sounds": out}, open(f"{D}/manifest.json", "w"), indent=1)
+json.dump({"speaker": os.environ.get("SPEAKER_LABEL", "Y11_500, best clean takes"), "sounds": out}, open(f"{D}/manifest.json", "w"), indent=1)
 print("rumi", sum(bool(e["rumi"]) for e in out), "rumi human", sum(any(not c["synthetic"] for c in e["rumi"]) for e in out), "model", sum(bool(e["model"]) for e in out), "dataset", sum(bool(e["dataset"]) for e in out))
 print("none for rumi:", [e["sid"] for e in out if not e["rumi"]]); print("none for model:", [e["sid"] for e in out if not e["model"]]); print("none for dataset:", [e["sid"] for e in out if not e["dataset"]])

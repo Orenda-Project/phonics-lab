@@ -7,8 +7,8 @@ import { execSync } from 'node:child_process';
 import { homedir } from 'node:os';
 const P = 'public/models', S = '.tmp/public-public', M = `${S}/models`;
 const PM = process.env.PM || `${homedir()}/Documents/free_work/phonics-model`;
-const SPK = process.env.SPEAKER_DIR || `${PM}/hf_upload/speaker_y9_250`;
-const ONNX = process.env.SPEAKER_ONNX || `${SPK}/exports/Y9_250_fixnoise.onnx`;
+const SPK = process.env.SPEAKER_DIR || `${PM}/hf_upload/speaker_y11_500`;
+const ONNX = process.env.SPEAKER_ONNX || `${SPK}/exports/Y11_500_fixnoise.onnx`;
 const TAKES = process.env.TAKES_DIR || `${SPK}/best_takes_p228`;
 if (!existsSync(`${P}/compare/manifest.json`)) throw new Error('run scripts/fetch-models.sh and scripts/fetch-compare.sh first (listener + compare sources)');
 for (const f of [ONNX, `${TAKES}/best.json`]) if (!existsSync(f)) throw new Error(`missing ${f}`);
@@ -31,7 +31,7 @@ for (const s of c.sounds) {
   s.dataset = s.dataset.filter((d) => { const ok = d.kind !== 'harvest' && OPEN.test(d.licence) && !NOT_OPEN.test(d.licence); ok ? kept++ : dropped++; if (ok) cpSync(`${P}/compare/${d.file}`, `${M}/compare/${d.file}`); return ok; });
   for (const d of s.dataset) for (const k of Object.keys(d)) if (/path|src|source|video|url|speaker|spk/i.test(k)) delete d[k];
 }
-c.speaker = 'Y9 (research preview)';
+c.speaker = 'Y11 (research preview)';
 writeFileSync(`${M}/compare/manifest.json`, JSON.stringify(c));
 writeFileSync(`${M}/compare/ATTRIBUTION.md`, `# Attribution and licences\n\nDataset clips are cut from the VCTK corpus (CC BY 4.0, University of Edinburgh, https://datashare.ed.ac.uk/handle/10283/3443). Trimming and levelling only.\n\nThe speaker and listener models are research previews, trained partly on non-commercial data. Not for commercial use.\n`);
 console.log(`dataset clips kept ${kept}, dropped ${dropped}; sounds with none: ${c.sounds.filter((s) => !s.dataset.length).length}`);
